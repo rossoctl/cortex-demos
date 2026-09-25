@@ -8,7 +8,7 @@ more AuthBridge capabilities.
 > cortex#411 — `authbridge` for proxy-sidecar, `authbridge-envoy`
 > for envoy-sidecar, and `authbridge-lite`, the proxy image built with the
 > sidecar-minimum `lite` profile from
-> `authbridge/scripts/profile-tags`). The previous `authbridge-unified` image and the per-component
+> `scripts/profile-tags`). The previous `authbridge-unified` image and the per-component
 > sidecars (`client-registration`, standalone `spiffe-helper`) have been
 > removed.
 

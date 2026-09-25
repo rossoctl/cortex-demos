@@ -41,7 +41,7 @@ the token-exchange flows — it just proves the mTLS layer is real.
 ## Quick start
 
 ```sh
-cd authbridge/demos/mtls
+cd demos/mtls
 
 make demo-mtls          # deploys caller + callee, both with mtls.mode: strict
                         # waits for ready, runs an end-to-end request,

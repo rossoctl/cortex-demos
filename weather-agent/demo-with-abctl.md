@@ -48,7 +48,7 @@ Or build it from source:
 
 ```sh
 git clone https://github.com/rossoctl/cortex.git
-cd cortex/authbridge/cmd/abctl
+cd cortex/cmd/abctl
 go build .
 ```
 

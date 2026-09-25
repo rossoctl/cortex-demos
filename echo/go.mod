@@ -1,3 +1,3 @@
-module github.com/rossoctl/cortex/authbridge/demos/echo
+module github.com/rossoctl/cortex/demos/echo
 
 go 1.24

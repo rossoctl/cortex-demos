@@ -109,7 +109,7 @@ prints the agent's answer + the byte/token gain from the sidecar session API (`:
 ## Build integration
 
 context-guru belongs to **no shipped profile**: every plugin is opt-in, and this
-one is not named by any profile in `authbridge/scripts/profile-tags`, so it is
+one is not named by any profile in `scripts/profile-tags`, so it is
 linked only when the binary is built with `-tags include_plugin_contextguru`. Its embedded engine pulls a large
 transitive dependency set (bifrost/core, tiktoken-go, tree-sitter grammars,
 starlark), so the default `authbridge-proxy`/`authbridge-envoy` binaries stay lean

@@ -94,7 +94,7 @@ kubectl -n "$NS" exec "$REDIS_POD" -- "$REDIS_CLI" HSET \
 #    (Any callable agent works; adjust auth + payload to fit yours.)
 #    $TOKEN is a Keycloak-issued bearer for the agent's inbound audience —
 #    obtain via the same setup script you use for the rest of your demos
-#    (see e.g. authbridge/demos/weather-agent). If your agent's inbound
+#    (see e.g. demos/weather-agent). If your agent's inbound
 #    plugin chain has no jwt-validation, omit the Authorization header.
 kubectl -n "$NS" port-forward pod/"$AGENT_POD" 8000:8000 &
 curl -sS -X POST http://localhost:8000/ \

@@ -1,3 +1,3 @@
-module github.com/rossoctl/cortex/authbridge/demos/ibac
+module github.com/rossoctl/cortex/demos/ibac
 
 go 1.24

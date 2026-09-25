@@ -56,11 +56,11 @@ NAMESPACE             ?= team1
 KIND_CLUSTER_NAME     ?= rossoctl
 RBAC_CONFIG           ?= rbac/config.yaml
 RBAC_POLICY           ?= rbac/policy.yaml
-AGENT_EXAMPLES_DIR    ?= $(MAKEFILE_DIR)../../../../../agent-examples
+AGENT_EXAMPLES_DIR    ?= $(MAKEFILE_DIR)../../../../agent-examples
 
 
 # Resolve the venv relative to this Makefile, regardless of where make is invoked.
-VENV         := $(MAKEFILE_DIR)../../../../.venv
+VENV         := $(MAKEFILE_DIR)../../../.venv
 PYTHON       ?= $(VENV)/bin/python
 
 # ---------- Pre-flight ----------
@@ -77,7 +77,7 @@ preflight:  ## Verify prerequisites (kubectl, kind, docker, python deps, Keycloa
 	}
 	@test -x "$(VENV)/bin/python" || { \
 	  echo "ERROR: venv not found at $(VENV)"; \
-	  echo "       Run: uv sync  (from authbridge/)"; \
+	  echo "       Run: uv sync  (from the repo root)"; \
 	  exit 1; \
 	}
 	@$(PYTHON) -c 'import yaml, keycloak' 2>/dev/null || { \

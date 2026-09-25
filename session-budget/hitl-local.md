@@ -74,7 +74,7 @@ the proxy and its plugins:
   curl -s http://localhost:11434/v1/models | jq -r '.data[].id'
   ```
 
-- Go toolchain matching `authbridge/cmd/authbridge-proxy/go.mod` for
+- Go toolchain matching `cmd/authbridge-proxy/go.mod` for
   building the proxy binary.
 
 ## Setup
@@ -92,16 +92,16 @@ docker exec sb-demo-redis redis-cli PING  # expect PONG
 binary). Build it in-tree from the `cmd/authbridge-proxy` module:
 
 ```bash
-cd authbridge/cmd/authbridge-proxy
+cd cmd/authbridge-proxy
 go build -tags include_plugin_sessionbudget -o authbridge-proxy .
 ```
 
-This produces `authbridge/cmd/authbridge-proxy/authbridge-proxy` —
+This produces `cmd/authbridge-proxy/authbridge-proxy` —
 that's the binary the rest of this doc invokes.
 
 ### The config
 
-`authbridge/demos/session-budget/local/config.yaml`:
+`demos/session-budget/local/config.yaml`:
 
 ```yaml
 mode: proxy-sidecar
@@ -189,7 +189,7 @@ Launch it in **interactive mode** (no flags) — the walkthrough below
 depends on you typing `a`/`d` at the prompt:
 
 ```bash
-cd authbridge/demos/session-budget/local
+cd demos/session-budget/local
 go run ./approver.go
 ```
 
@@ -204,8 +204,8 @@ approver listening on 127.0.0.1:9099 (auto-approve=false, auto-deny=false)
 From the repo root:
 
 ```bash
-./authbridge/cmd/authbridge-proxy/authbridge-proxy \
-  -config ./authbridge/demos/session-budget/local/config.yaml
+./cmd/authbridge-proxy/authbridge-proxy \
+  -config ./demos/session-budget/local/config.yaml
 ```
 
 Expected (relevant lines):

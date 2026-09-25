@@ -116,8 +116,6 @@ cd cortex/
 uv sync
 source .venv/bin/activate  # On Windows: venv\Scripts\activate
 
-cd authbridge/
-
 # Install dependencies
 uv pip install --upgrade pip
 uv pip install -r requirements.txt
@@ -559,7 +557,7 @@ NOTE - To test policy generation without applying to Keycloak - use the 'generat
 Now run the full pipeline to apply the policy to Keycloak:
 
 ```bash
-cd authbridge/demos/github-issue/aiac/
+cd demos/github-issue/aiac/
 python aiac_cli.py policies/regular_policy.txt
 ```
 

@@ -18,7 +18,7 @@
 set -euo pipefail
 NS=team1
 HERE="$(cd "$(dirname "$0")" && pwd)"
-AB="$(cd "$HERE/../.." && pwd)"                 # authbridge/
+AB="$(cd "$HERE/../.." && pwd)"                 # repo root
 FS="$AB/demos/finance-sparc"
 OLLAMA_HOST_URL="${OLLAMA_HOST_URL:-http://127.0.0.1:11434}"    # host Ollama, as seen from THIS machine
 : "${CG_MODEL_NAME:=gpt-4o-mini}"                               # any capable, cheap OpenAI-wire model

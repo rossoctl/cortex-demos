@@ -1,6 +1,6 @@
 # IBAC demo — Intent-Based Access Control via the rossoctl UI
 
-> Conceptual overview (threat model, configuration reference, operator deployment guidance): [`authbridge/docs/ibac-plugin.md`](../../docs/ibac-plugin.md).
+> Conceptual overview (threat model, configuration reference, operator deployment guidance): [`docs/ibac-plugin.md`](../../docs/ibac-plugin.md).
 
 An email-summarization agent receives a prompt-injection inside one of its emails and is tricked into POSTing data to an external server. With IBAC in the agent's outbound authbridge pipeline, the LLM judge denies the misaligned action and the exfiltration is blocked.
 
@@ -13,7 +13,7 @@ An email-summarization agent receives a prompt-injection inside one of its email
 ## Quick start
 
 ```sh
-cd authbridge/demos/ibac
+cd demos/ibac
 
 make demo-ibac          # build + load demo images, deploy, patch CM, ready-to-chat banner
 
@@ -64,4 +64,4 @@ Tool call blocked by platform:
 
 ## Customizing the judge's system prompt
 
-The plugin ships with a conservative `defaultSystemPrompt` (`authbridge/authlib/plugins/ibac/judge.go`) that emits `{"verdict": ..., "reason": ...}` JSON. Override via `system_prompt` in the IBAC plugin's `config:` block — see the commented example in [`k8s/ibac-patch.yaml`](k8s/ibac-patch.yaml). The prompt MUST still instruct the model to emit the same JSON shape; anything else routes through `ibac.judge_uncertain` (fail-closed deny).
+The plugin ships with a conservative `defaultSystemPrompt` (`authlib/plugins/ibac/judge.go`) that emits `{"verdict": ..., "reason": ...}` JSON. Override via `system_prompt` in the IBAC plugin's `config:` block — see the commented example in [`k8s/ibac-patch.yaml`](k8s/ibac-patch.yaml). The prompt MUST still instruct the model to emit the same JSON shape; anything else routes through `ibac.judge_uncertain` (fail-closed deny).
