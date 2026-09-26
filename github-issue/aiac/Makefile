@@ -40,7 +40,7 @@ RBAC_CONFIG ?= rbac/config.yaml
 
 # Resolve the venv relative to this Makefile, regardless of where make is invoked.
 MAKEFILE_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
-VENV         := $(MAKEFILE_DIR)../../../../.venv
+VENV         := $(MAKEFILE_DIR)../../../.venv
 PYTHON       ?= $(VENV)/bin/python
 
 # ---------- Pre-flight ----------

@@ -41,7 +41,7 @@ the token-exchange flows — it just proves the mTLS layer is real.
 ## Quick start
 
 ```sh
-cd authbridge/demos/mtls
+cd demos/mtls
 
 make demo-mtls          # deploys caller + callee, both with mtls.mode: strict
                         # waits for ready, runs an end-to-end request,
@@ -148,7 +148,7 @@ hit the listener:
 **Proxy-sidecar matches the same outbound semantics now**: its
 forward proxy dials plaintext in permissive mode and TLS-or-fail in
 strict, with no per-connection fallback. The two deployment shapes
-share one outbound model. See `authbridge/CLAUDE.md`'s
+share one outbound model. See the root [`CLAUDE.md`](../../CLAUDE.md)'s
 "Top-level mtls: configuration" for the full table.
 
 ### Mixed-mode caveat

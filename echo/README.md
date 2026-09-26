@@ -38,7 +38,7 @@ leaves it un-injected — what it logs is exactly what left the agent's sidecar.
 ## Run it
 
 ```bash
-cd authbridge/demos/echo
+cd demos/echo
 make demo-echo
 ```
 

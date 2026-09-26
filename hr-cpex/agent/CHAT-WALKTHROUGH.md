@@ -14,7 +14,7 @@ only the enforcement point moved (gateway-inbound → agent-egress).
 In one terminal:
 
 ```bash
-# from authbridge/demos/hr-cpex
+# from demos/hr-cpex
 make deploy                          # builds images, loads to kind, applies manifests
 ```
 

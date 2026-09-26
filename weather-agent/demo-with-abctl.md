@@ -41,14 +41,14 @@ Verify by sending one chat message and getting a weather response. Once that wor
 
 Download a prebuilt `abctl` (linux/macOS, amd64/arm64) from the
 [Releases page](https://github.com/rossoctl/cortex/releases) — see
-[Download prebuilt binaries](../../README.md#download-prebuilt-binaries) for verify + macOS
+[Download prebuilt binaries](../../docs/architecture.md#download-prebuilt-binaries) for verify + macOS
 quarantine steps — and put it on your PATH.
 
 Or build it from source:
 
 ```sh
 git clone https://github.com/rossoctl/cortex.git
-cd cortex/authbridge/cmd/abctl
+cd cortex/cmd/abctl
 go build .
 ```
 

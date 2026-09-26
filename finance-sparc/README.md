@@ -58,7 +58,7 @@ SPARC allow/grounded    tool=issue_refund  score=1.00   # Turn 2: grounded TX482
 ## Run it
 
 ```bash
-cd authbridge/demos/finance-sparc
+cd demos/finance-sparc
 
 # Option A — watsonx as the reflection LLM (best quality, fastest reflection):
 set -a; . /path/to/your/.env; set +a     # provides WX_API_KEY / WX_PROJECT_ID

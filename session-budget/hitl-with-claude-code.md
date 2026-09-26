@@ -11,7 +11,7 @@ The [README quickstart][qs] `install.sh` binary isn't compiled
 with `include_plugin_sessionbudget`, so this doc builds
 `authbridge-proxy` from source with the tag on.
 
-[qs]: ../../../README.md#quick-start
+[qs]: ../../README.md#quick-start
 
 ## Prerequisites
 
@@ -46,15 +46,15 @@ approver](hitl-local.md#terminal-1--the-approver) for the expected
 banner):
 
 ```bash
-cd authbridge/demos/session-budget/local
+cd demos/session-budget/local
 go run ./approver.go
 ```
 
 Proxy, from the repo root:
 
 ```bash
-./authbridge/cmd/authbridge-proxy/authbridge-proxy \
-  -config ./authbridge/demos/session-budget/local/config-https.yaml
+./cmd/authbridge-proxy/authbridge-proxy \
+  -config ./demos/session-budget/local/config-https.yaml
 ```
 
 `:8082` must be free — the proxy always opens a transparent listener
