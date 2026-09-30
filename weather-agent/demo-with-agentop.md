@@ -48,11 +48,11 @@ Or build it from source:
 
 ```sh
 git clone https://github.com/rossoctl/cortex.git
-cd cortex/cmd/abctl
+cd cortex/cmd/agentop
 go build .
 ```
 
-Either way you get a single `abctl` binary. See [the abctl README](../../cmd/abctl/README.md) for full flags and keybindings.
+Either way you get a single `abctl` binary. See [the abctl README](../../cmd/agentop/README.md) for full flags and keybindings.
 
 ## 2. Launch `abctl`
 
