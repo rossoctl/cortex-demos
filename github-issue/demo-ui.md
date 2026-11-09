@@ -122,7 +122,7 @@ see issues on public repositories.
   never starts, Envoy returns **500** through the Service, and the UI shows **Agent card not
   available**. Use a build that includes [rossoctl/rossoctl#1194](https://github.com/rossoctl/rossoctl/pull/1194)
   ([#1195](https://github.com/rossoctl/rossoctl/issues/1195)), or use **Step 2 Option B**
-  (`kubectl apply -f demos/github-issue/k8s/configmaps.yaml`) and skip adding duplicate
+  (`kubectl apply -f github-issue/k8s/configmaps.yaml`) and skip adding duplicate
   routes in the UI.
 
 - **Finalize after Shipwright:** If the build succeeds but the agent **Deployment never
@@ -159,7 +159,7 @@ pip install --upgrade pip
 pip install -r requirements.txt
 
 # Run the Keycloak setup for this demo
-python demos/github-issue/setup_keycloak.py
+python github-issue/setup_keycloak.py
 ```
 
 This creates:
@@ -208,7 +208,7 @@ per-route token exchange (target audience and scopes for the `github-tool` host)
 # from the repo root
 
 # Apply demo ConfigMaps (authproxy-routes)
-kubectl apply -f demos/github-issue/k8s/configmaps.yaml
+kubectl apply -f github-issue/k8s/configmaps.yaml
 ```
 
 ---
@@ -365,8 +365,8 @@ Expected:
     > **Troubleshooting:** If **Outbound Routing Rules** is missing, stays collapsed,
     > or does not respond when you click it, your Rossoctl UI build may not include this
     > control yet. Use **Step 2, Option B** instead:
-    > `kubectl apply -f demos/github-issue/k8s/configmaps.yaml` from the `authbridge`
-    > directory (same host, audience, and scopes as the table above). Then continue
+    > `kubectl apply -f github-issue/k8s/configmaps.yaml` from the root of this
+    > repo (same host, audience, and scopes as the table above). Then continue
     > with item 12. Confirm **Secure with AuthBridge** (item 7) is still
     > checked before deploying.
 
@@ -1069,7 +1069,7 @@ kubectl get configmap authbridge-config -n team1 -o jsonpath='{.data.KEYCLOAK_RE
 # Should show: rossoctl
 
 # 3. Re-apply the demo ConfigMap and restart
-kubectl apply -f demos/github-issue/k8s/configmaps.yaml
+kubectl apply -f github-issue/k8s/configmaps.yaml
 kubectl rollout restart deployment/git-issue-agent -n team1
 ```
 
@@ -1187,7 +1187,7 @@ kubectl delete pod test-client -n team1 --ignore-not-found
 ### Delete ConfigMaps
 
 ```bash
-kubectl delete -f demos/github-issue/k8s/configmaps.yaml
+kubectl delete -f github-issue/k8s/configmaps.yaml
 ```
 
 ### Delete Namespace (removes everything)
@@ -1202,16 +1202,16 @@ kubectl delete namespace team1
 
 | File | Description |
 |------|-------------|
-| `demos/github-issue/demo-ui.md` | This guide |
-| `demos/github-issue/demo-manual.md` | Fully manual deployment guide |
-| `demos/github-issue/setup_keycloak.py` | Keycloak configuration script |
-| `demos/github-issue/k8s/configmaps.yaml` | Demo-specific authbridge-config and authproxy-routes |
+| `github-issue/demo-ui.md` | This guide |
+| `github-issue/demo-manual.md` | Fully manual deployment guide |
+| `github-issue/setup_keycloak.py` | Keycloak configuration script |
+| `github-issue/k8s/configmaps.yaml` | Demo-specific authbridge-config and authproxy-routes |
 
 ## Next Steps
 
 - **Manual Deployment**: See [demo-manual.md](demo-manual.md) for deploying everything via `kubectl`
-- **AuthBridge Binary**: See the [AuthBridge Binaries README](../../cmd/README.md) for inbound
+- **AuthBridge Binary**: See the [AuthBridge Binaries README](https://github.com/rossoctl/cortex/blob/main/cmd/README.md) for inbound
   JWT validation and outbound token exchange internals
 - **Token-Exchange Routes**: See the [routes-configuration guide](../token-exchange-routes/README.md) for
   route-based token exchange to multiple tool services
-- **Cortex Overview**: See the [Cortex architecture](../../docs/architecture.md) for details
+- **Cortex Overview**: See the [Cortex architecture](https://github.com/rossoctl/cortex/blob/main/docs/architecture.md) for details

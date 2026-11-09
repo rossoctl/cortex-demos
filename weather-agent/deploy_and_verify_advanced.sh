@@ -78,7 +78,7 @@ if [[ "$SKIP_DEPLOY" != "1" ]]; then
     # shellcheck disable=SC1091
     source venv/bin/activate
     pip install -q -r requirements.txt
-    python demos/weather-agent/setup_keycloak_weather_advanced.py \
+    python weather-agent/setup_keycloak_weather_advanced.py \
       -n "$NAMESPACE" \
       -a "$AGENT_SA" \
       -t "$TOOL_SA" \
@@ -99,7 +99,7 @@ if [[ "$SKIP_DEPLOY" != "1" ]]; then
     cd "$AUTHBRIDGE_ROOT"
     # shellcheck disable=SC1091
     source venv/bin/activate
-    python demos/weather-agent/setup_keycloak_weather_advanced.py \
+    python weather-agent/setup_keycloak_weather_advanced.py \
       -n "$NAMESPACE" \
       -a "$AGENT_SA" \
       -t "$TOOL_SA"

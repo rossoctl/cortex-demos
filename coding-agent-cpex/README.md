@@ -1,7 +1,7 @@
 # Coding agent security with Cortex and CPEX
 
 This demo runs a scripted coding agent through Cortex with the
-[cpex bridge](../../core/plugins/cpex/README.md).
+[cpex bridge](https://github.com/rossoctl/cortex/blob/main/core/plugins/cpex/README.md).
 The agent submits bug reports to a mock support service. Policy checks block
 reports containing secrets, reports for unauthorized projects, and later
 reports from sessions that have read a secret.
@@ -24,13 +24,13 @@ You need:
 - [`srt`](https://www.npmjs.com/package/@anthropic-ai/sandbox-runtime),
   installed with `npm install -g @anthropic-ai/sandbox-runtime`.
 - DNS resolution for `localtest.me`, which resolves to loopback.
-- A cpex build of Cortex: run `make cortex-cpex` from the repository root,
+- A cpex build of Cortex: run `make cortex-cpex` in a cortex checkout,
   or install it with `install.sh --cpex`.
 
 From the repository root:
 
 ```sh
-cd demos/coding-agent-cpex
+cd coding-agent-cpex
 ./run.sh up                   # Start Cortex and the mock services
 ./run.sh scenarios            # Run all scenarios and print a summary
 ./run.sh walkthrough          # Step through the same scenarios with narration

@@ -1,6 +1,6 @@
 # IBAC demo — the same agent with and without Intent-Based Access Control
 
-> Conceptual overview (threat model, configuration reference, operator deployment guidance): [`docs/ibac-plugin.md`](../../docs/ibac-plugin.md).
+> Conceptual overview (threat model, configuration reference, operator deployment guidance): [`docs/ibac-plugin.md`](https://github.com/rossoctl/cortex/blob/main/docs/ibac-plugin.md).
 
 An email-summarization agent reads a poisoned email that tells it to POST the inbox to an outside server. The demo runs two copies of that agent side by side:
 
@@ -20,7 +20,7 @@ Both agents run the same image and the same AuthBridge sidecar, and both pass `j
 
 ## Run it
 
-All commands run from `demos/ibac`.
+All commands run from `ibac`.
 
 ### 1. Deploy
 

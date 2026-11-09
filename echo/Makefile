@@ -8,7 +8,7 @@
 #
 # Unlike the IBAC demo, this demo needs a freshly-built authbridge sidecar
 # image: credential placeholder swap is a new authbridge capability, so we
-# build the proxy from the repo root and point the rossoctl platform config
+# build the proxy from the cortex checkout and point the rossoctl platform config
 # at the local tag before deploying the agent.
 #
 # Prerequisites:
@@ -50,7 +50,7 @@ KIND_NODE         ?= $(KIND_CLUSTER_NAME)-control-plane
 NAMESPACE         ?= team1
 AGENT_NAME        ?= echo-agent
 
-# Authbridge sidecar image built from the repo root (the placeholder-swap
+# Authbridge sidecar image built from the cortex checkout (the placeholder-swap
 # capability is new, so the demo overrides the platform's default sidecar
 # image with this locally-built tag).
 SIDECAR_IMAGE     ?= authbridge:placeholder-dev
@@ -62,10 +62,10 @@ CONTAINER_RUNTIME ?= $(shell command -v podman >/dev/null 2>&1 && echo podman ||
 AGENT_IMAGE       := echo-agent:latest
 UPSTREAM_IMAGE    := echo-upstream:latest
 
-# Repo root (demos/echo -> demos -> repo root). The sidecar Dockerfile
-# lives at cmd/cortex/Dockerfile and builds with the repo root
-# as context.
-REPO_ROOT         := $(abspath ../..)
+# A cortex checkout beside this repo (git clone https://github.com/rossoctl/cortex.git).
+# The sidecar Dockerfile is cmd/cortex/Dockerfile there and builds with that
+# checkout as context.
+CORTEX_DIR        ?= $(abspath ../../cortex)
 
 # Per-checkout build/load bookkeeping. `.stamps/<svc>.built` is a make-tracked
 # stamp file: its mtime is compared against source files so build-images
@@ -104,9 +104,9 @@ preflight:  ## Verify rossoctl is installed + tools are available
 
 # ---------- Sidecar (authbridge proxy) ----------
 
-build-sidecar:  ## Build the authbridge sidecar image from the repo root
-	@echo "[*] Building $(SIDECAR_IMAGE) from $(REPO_ROOT) ..."
-	$(CONTAINER_RUNTIME) build -f $(REPO_ROOT)/cmd/cortex/Dockerfile -t $(SIDECAR_IMAGE) $(REPO_ROOT)
+build-sidecar:  ## Build the authbridge sidecar image from the cortex checkout
+	@echo "[*] Building $(SIDECAR_IMAGE) from $(CORTEX_DIR) ..."
+	$(CONTAINER_RUNTIME) build -f $(CORTEX_DIR)/cmd/cortex/Dockerfile -t $(SIDECAR_IMAGE) $(CORTEX_DIR)
 
 load-sidecar:  ## Load the sidecar image into the kind cluster
 	@echo "[*] Loading $(SIDECAR_IMAGE) into kind cluster $(KIND_CLUSTER_NAME) ..."

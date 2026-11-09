@@ -1,6 +1,6 @@
 # demos — agent notes: Kubernetes deployment
 
-Loaded by Claude Code when you read a file under `demos/`. It covers how the AuthBridge sidecar runs in a Kubernetes pod: the pod shape, the files and ConfigMaps the operator provides, Envoy, Keycloak, and the cluster gotchas. The repo-wide rules are in the root [`CLAUDE.md`](../CLAUDE.md). The iptables details are in [`deploy/proxy-init/CLAUDE.md`](../deploy/proxy-init/CLAUDE.md), and the auth plugin paths in [`core/plugins/CLAUDE.md`](../core/plugins/CLAUDE.md). Paths in backticks are written from the repo root.
+Loaded by Claude Code when you read a file in this repo. It covers how the AuthBridge sidecar runs in a Kubernetes pod: the pod shape, the files and ConfigMaps the operator provides, Envoy, Keycloak, and the cluster gotchas. The repo-wide rules are in the root [`CLAUDE.md`](https://github.com/rossoctl/cortex/blob/main/CLAUDE.md). The iptables details are in [`deploy/proxy-init/CLAUDE.md`](https://github.com/rossoctl/cortex/blob/main/deploy/proxy-init/CLAUDE.md), and the auth plugin paths in [`core/plugins/CLAUDE.md`](https://github.com/rossoctl/cortex/blob/main/core/plugins/CLAUDE.md). Paths in backticks are written from the repo root.
 
 ## How the Components Work Together
 
@@ -66,7 +66,7 @@ them into agent namespaces that don't already have them:
 
 | Resource | Kind | Used by | Keys |
 |----------|------|---------|------|
-| `authbridge-config` | ConfigMap | authbridge | `KEYCLOAK_URL`, `KEYCLOAK_REALM`, `PLATFORM_CLIENT_IDS` (optional), `TOKEN_URL` (optional, derived from KEYCLOAK_URL+KEYCLOAK_REALM), `ISSUER` (optional, derived or explicit for split-horizon DNS), `DEFAULT_OUTBOUND_POLICY` (optional, defaults to `passthrough`). Inbound audience validation uses `CLIENT_ID` from `/shared/client-id.txt` by default (the other audience sources are in [`core/plugins/CLAUDE.md`](../core/plugins/CLAUDE.md)). Target audience and scopes are configured per-route in `authproxy-routes`. |
+| `authbridge-config` | ConfigMap | authbridge | `KEYCLOAK_URL`, `KEYCLOAK_REALM`, `PLATFORM_CLIENT_IDS` (optional), `TOKEN_URL` (optional, derived from KEYCLOAK_URL+KEYCLOAK_REALM), `ISSUER` (optional, derived or explicit for split-horizon DNS), `DEFAULT_OUTBOUND_POLICY` (optional, defaults to `passthrough`). Inbound audience validation uses `CLIENT_ID` from `/shared/client-id.txt` by default (the other audience sources are in [`core/plugins/CLAUDE.md`](https://github.com/rossoctl/cortex/blob/main/core/plugins/CLAUDE.md)). Target audience and scopes are configured per-route in `authproxy-routes`. |
 | `authbridge-runtime-config` | ConfigMap | authbridge | The runtime `config.yaml` — `mode`, `listener`, `pipeline`, and the top-level `session` / `stats` / `mtls` / `spiffe` / `tls_bridge` / `memory` / `pricing` / `cost_ledger` blocks. Note the name differs from the `authbridge-runtime` volume the operator mounts it through. |
 | `keycloak-admin-secret` | Secret | operator (ClientRegistrationReconciler) | `KEYCLOAK_ADMIN_USERNAME`, `KEYCLOAK_ADMIN_PASSWORD` |
 | `authproxy-routes` | ConfigMap (optional) | authbridge | `routes.yaml` -- per-host token exchange rules (format below) |
@@ -99,12 +99,12 @@ Envoy config lives in the `envoy-config` ConfigMap rendered by the [rossoctl Hel
 
 ## Keycloak Setup Scripts
 
-The two main demo setup scripts (`demos/echo/` and `demos/finance-sparc/` have their own):
+The two main demo setup scripts (`echo/` and `finance-sparc/` have their own):
 
 | Script | Location | Use Case |
 |--------|----------|----------|
-| `setup_keycloak_weather_advanced.py` | `demos/weather-agent/` | Weather agent (advanced) demo: realm setup, scopes for token exchange to the weather tool's audience, alice user. Used by `deploy_and_verify_advanced.sh` (run by hand; no workflow runs it). |
-| `setup_keycloak.py` | `demos/github-issue/` | GitHub issue integration demo (creates github-tool client, github-tool-aud + github-full-access scopes, alice + bob users) |
+| `setup_keycloak_weather_advanced.py` | `weather-agent/` | Weather agent (advanced) demo: realm setup, scopes for token exchange to the weather tool's audience, alice user. Used by `deploy_and_verify_advanced.sh` (run by hand; no workflow runs it). |
+| `setup_keycloak.py` | `github-issue/` | GitHub issue integration demo (creates github-tool client, github-tool-aud + github-full-access scopes, alice + bob users) |
 
 **Common Keycloak defaults across all scripts:**
 - URL: `http://keycloak.localtest.me:8080`
@@ -123,14 +123,14 @@ The two main demo setup scripts (`demos/echo/` and `demos/finance-sparc/` have t
 `scripts/dev/local-build-and-test.sh` orchestrates every image
 the platform needs (`spiffe-idp-setup` from rossoctl, plus
 `authbridge`, `authbridge-envoy`, `authbridge-lite`, `proxy-init`
-from this repo) and loads them into a Kind cluster. Run it from
-the repo root:
+from the cortex repo) and loads them into a Kind cluster. Run it from
+the cortex repo root:
 
 ```bash
 ROSSOCTL_DIR=../rossoctl ./scripts/dev/local-build-and-test.sh
 ```
 
-To build a single image directly. The Go images build from the repo root, and
+To build a single image directly. The Go images build from the cortex repo root, and
 proxy-init builds from `deploy/proxy-init/`:
 
 ```bash
@@ -166,29 +166,29 @@ kind load docker-image authbridge-lite:latest  --name rossoctl
 1. Set up a Kind cluster with SPIRE + Keycloak (use [Rossoctl installer](https://www.rossoctl.dev/docs/get-started/kubernetes))
 2. Deploy the webhook via [operator](https://github.com/rossoctl/operator)
 3. See the [Cortex demos index](README.md) for a recommended learning path:
-   - **Getting started**: `demos/weather-agent/demo-ui.md` (inbound validation, UI deployment)
-   - **Full flow**: `demos/github-issue/demo-ui.md` (token exchange + scope-based access)
-   - **Routes config reference**: `demos/token-exchange-routes/README.md` (single + multi-target route patterns)
+   - **Getting started**: `weather-agent/demo-ui.md` (inbound validation, UI deployment)
+   - **Full flow**: `github-issue/demo-ui.md` (token exchange + scope-based access)
+   - **Routes config reference**: `token-exchange-routes/README.md` (single + multi-target route patterns)
 
 The recommended end-to-end flow is the weather-agent advanced demo, which
 exercises the combined sidecar shape with token exchange to a tool's audience:
 
 ```bash
 # Apply manifests, run Keycloak setup, verify end-to-end
-demos/weather-agent/deploy_and_verify_advanced.sh
+weather-agent/deploy_and_verify_advanced.sh
 ```
 
 For an interactive walkthrough see
-[`demos/weather-agent/demo-ui-advanced.md`](weather-agent/demo-ui-advanced.md).
+[`weather-agent/demo-ui-advanced.md`](weather-agent/demo-ui-advanced.md).
 
 ## Kubernetes Manifests
-- Example deployment YAMLs in `demos/*/k8s/`
+- Example deployment YAMLs in `*/k8s/`
 
 ## Important Cross-Component Relationships
 
 1. **Envoy Proxy UID:** Envoy runs as UID 1337. The `proxy-init` iptables rules exclude this UID from redirection to prevent loops. The operator runs the injected proxy container as the same UID (`Proxy.UID`, default 1337), whichever image it is. The `authbridge` image's own default is `USER 1001`, so a pod built without the operator runs it as 1001, which proxy-init does not exempt.
 
-2. **Port Coordination:** the `proxy-init` iptables rules redirect to Envoy's 15123 (outbound) and 15124 (inbound); see Important Port Mapping in the root [`CLAUDE.md`](../CLAUDE.md#important-port-mapping).
+2. **Port Coordination:** the `proxy-init` iptables rules redirect to Envoy's 15123 (outbound) and 15124 (inbound); see Important Port Mapping in the root [`CLAUDE.md`](https://github.com/rossoctl/cortex/blob/main/CLAUDE.md#important-port-mapping).
 
 ## Cluster gotchas
 

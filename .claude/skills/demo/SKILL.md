@@ -16,17 +16,17 @@ This skill captures knowledge from building, debugging, and running Cortex demos
 
 ## Repository Context
 
-- **Repo:** `rossoctl/cortex` (monorepo)
+- **Repo:** `rossoctl/cortex-demos`. Cortex itself (sidecar, `agentop`, plugins, docs) is in `rossoctl/cortex`, cloned beside this repo
 - **Container registry:** `ghcr.io/rossoctl/cortex/<image-name>`
 - **Agent examples repo:** `rossoctl/examples` (separate repo, images NOT published to GHCR)
-- **Demo guides:** `demos/<demo-name>/demo-manual.md` (manual kubectl) and `demo-ui.md` (UI-driven)
+- **Demo guides:** `<demo-name>/demo-manual.md` (manual kubectl) and `demo-ui.md` (UI-driven)
 
 ## Demo Directory Convention
 
-Each demo lives under `demos/<demo-name>/`:
+Each demo lives in a top-level `<demo-name>/` directory:
 
 ```
-demos/<demo-name>/
+<demo-name>/
 ├── k8s/
 │   ├── configmaps.yaml              # Per-demo ConfigMap *overrides* — typically
 │   │                                #   authbridge-config and authproxy-routes;
@@ -77,13 +77,13 @@ Use fully qualified image names in Dockerfiles (e.g., `docker.io/library/golang:
 
 This section used to list five demo files that each carried a copy of the same
 inbound listener, to be edited in lockstep. **None of them does now** — four of
-the five files no longer exist (`demos/single-target/` and `authproxy/` are both
-gone), and `demos/github-issue/k8s/configmaps.yaml` has shrunk to
+the five files no longer exist (`single-target/` and `authproxy/` are both
+gone), and `github-issue/k8s/configmaps.yaml` has shrunk to
 `authbridge-config` + `authproxy-routes` with no listener in it at all.
 
 Inbound interception is configured through `authbridge-config` and rendered by
 the operator, not hand-written into demo ConfigMaps. No hand-maintained Envoy filter chain is left in the repo — the last one,
-`demos/mtls/k8s/envoy-config-mtls.yaml`, was retired with that demo — so
+`mtls/k8s/envoy-config-mtls.yaml`, was retired with that demo — so
 nothing needs lockstep edits any more.
 
 ## Critical Bugs and Fixes

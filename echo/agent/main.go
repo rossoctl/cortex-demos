@@ -1,6 +1,6 @@
 // Demo echo agent for the credential placeholder-swap walkthrough.
 //
-// Modeled on the IBAC demo agent (demos/ibac/agent/main.go),
+// Modeled on the IBAC demo agent (ibac/agent/main.go),
 // keeping all the A2A / agent-card / Task scaffolding verbatim so the
 // agent stays discoverable and chat-able in the rossoctl UI. The IBAC
 // demo's Ollama/LLM/tool/email machinery is removed — this agent does

@@ -134,7 +134,7 @@ cd cortex
 kubectl create namespace team1 --dry-run=client -o yaml | kubectl apply -f -
 
 # Apply demo ConfigMaps (authbridge-config and authproxy-routes)
-kubectl apply -f demos/github-issue/k8s/configmaps.yaml -n team1
+kubectl apply -f github-issue/k8s/configmaps.yaml -n team1
 ```
 
 > **Note:** If you're using a different namespace, edit `configmaps.yaml` and update the `namespace` field, or set `AUTHBRIDGE_NAMESPACE=<your-namespace>` and update all subsequent commands accordingly.
@@ -179,7 +179,7 @@ This enables fine-grained authorization: users with full access can see issues o
 Deploy the GitHub MCP tool as a target service. This deployment does **not** get AuthBridge injection (it is the target, not the caller):
 
 ```bash
-kubectl apply -f demos/github-issue/k8s/github-tool-deployment.yaml -n team1
+kubectl apply -f github-issue/k8s/github-tool-deployment.yaml -n team1
 
 # Wait for the tool to be ready
 kubectl wait --for=condition=available --timeout=120s deployment/github-tool -n team1
@@ -196,7 +196,7 @@ kubectl logs deployment/github-tool -n team1
 Deploy the agent with AuthBridge labels. The webhook will automatically inject one combined AuthBridge sidecar. In envoy-sidecar mode it also injects a `proxy-init` init container for iptables setup:
 
 ```bash
-kubectl apply -f demos/github-issue/k8s/git-issue-agent-deployment.yaml -n team1
+kubectl apply -f github-issue/k8s/git-issue-agent-deployment.yaml -n team1
 
 # Wait for the agent to be ready (may take longer due to client registration)
 kubectl wait --for=condition=available --timeout=180s deployment/git-issue-agent -n team1
@@ -557,7 +557,7 @@ NOTE - To test policy generation without applying to Keycloak - use the 'generat
 Now run the full pipeline to apply the policy to Keycloak:
 
 ```bash
-cd demos/github-issue/aiac/
+cd github-issue/aiac/
 python aiac_cli.py policies/regular_policy.txt
 ```
 
@@ -841,7 +841,7 @@ role: github-tool-aud
 To clean up and start fresh:
 
 ```bash
-cd demos/github-issue/
+cd github-issue/
 # delete generated policies
 rm -f aiac/config/*.yaml
 

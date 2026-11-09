@@ -5,9 +5,9 @@
 //
 // Run:
 //
-//	go run demos/session-budget/local/approver.go
-//	go run demos/session-budget/local/approver.go --auto-approve
-//	go run demos/session-budget/local/approver.go --addr 127.0.0.1:7000
+//	go run session-budget/local/approver.go
+//	go run session-budget/local/approver.go --auto-approve
+//	go run session-budget/local/approver.go --addr 127.0.0.1:7000
 package main
 
 import (

@@ -38,7 +38,7 @@ Two outbound flows, deliberately handled differently (the Ollama footgun):
   * Only the MCP `tools/call` uses an explicit `httpx.Client(proxy=...)`
     pointed at the sidecar's forward proxy, so cpex sees exactly the
     traffic it's meant to govern. Mirrors the ibac demo's split
-    (demos/ibac/agent/main.go: callOllama direct, proxiedClient for tools).
+    (ibac/agent/main.go: callOllama direct, proxiedClient for tools).
 
 Identity threading is the crux: cpex resolves identity from headers on
 the *outbound* request, and the subject it derives keys the session-taint

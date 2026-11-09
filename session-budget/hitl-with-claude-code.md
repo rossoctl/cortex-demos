@@ -46,15 +46,15 @@ approver](hitl-local.md#terminal-1--the-approver) for the expected
 banner):
 
 ```bash
-cd demos/session-budget/local
+cd session-budget/local
 go run ./approver.go
 ```
 
-Proxy, from the repo root:
+Proxy, from the cortex checkout (beside this repo):
 
 ```bash
 ./cmd/cortex/cortex \
-  -config ./demos/session-budget/local/config-https.yaml
+  -config ../cortex-demos/session-budget/local/config-https.yaml
 ```
 
 `:8082` must be free — the proxy always opens a transparent listener

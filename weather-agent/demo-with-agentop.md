@@ -35,13 +35,13 @@ Verify by sending one chat message and getting a weather response. Once that wor
    kubectl rollout restart deployment/weather-service -n team1
    ```
 
-   Merging only the `pipeline:` key into the existing YAML is brittle across operator versions. If the patch above doesn't take effect, `kubectl edit configmap authbridge-runtime-config -n team1` and add the `pipeline:` section to the existing `config.yaml` by hand. See the [`mcp-parser` plugin reference](../../docs/plugin-catalog.md) for its config fields.
+   Merging only the `pipeline:` key into the existing YAML is brittle across operator versions. If the patch above doesn't take effect, `kubectl edit configmap authbridge-runtime-config -n team1` and add the `pipeline:` section to the existing `config.yaml` by hand. See the [`mcp-parser` plugin reference](https://github.com/rossoctl/cortex/blob/main/docs/plugin-catalog.md) for its config fields.
 
 ## 1. Get `agentop`
 
 Download a prebuilt `agentop` (linux/macOS, amd64/arm64) from the
 [Releases page](https://github.com/rossoctl/cortex/releases) — see
-[Download prebuilt binaries](../../CONTRIBUTING.md#prebuilt-release-binaries) for verify + macOS
+[Download prebuilt binaries](https://github.com/rossoctl/cortex/blob/main/CONTRIBUTING.md#prebuilt-release-binaries) for verify + macOS
 quarantine steps — and put it on your PATH.
 
 Or build it from source:
@@ -52,7 +52,7 @@ cd cortex/cmd/agentop
 go build .
 ```
 
-Either way you get a single `agentop` binary. See [the agentop README](../../cmd/agentop/README.md) for full flags and keybindings.
+Either way you get a single `agentop` binary. See [the agentop README](https://github.com/rossoctl/cortex/blob/main/cmd/agentop/README.md) for full flags and keybindings.
 
 ## 2. Launch `agentop`
 
@@ -275,4 +275,4 @@ Press `p` to pause stream rendering. The SSE connection stays open (events don't
 
 - **GitHub-issue demo** — same idea with **outbound token exchange** and scope-based access control: [demo-ui.md](../github-issue/demo-ui.md). In `agentop` you'll see an additional outbound `exchange` plugin activity on the pipeline pane, and different `targetAudience` values on outbound events.
 - **Advanced weather demo** — adds **AuthBridge on the tool side** so you can inspect a second set of inbound pipeline events when the agent calls the MCP tool: [demo-ui-advanced.md](./demo-ui-advanced.md).
-- **The plugin pipeline spec** — if you want to understand the data structures (`pctx`, `Extensions`, `SessionEvent`, `GetState`/`SetState`), or integrate a custom plugin or sub-pipeline engine: [framework-architecture.md](../../docs/framework-architecture.md).
+- **The plugin pipeline spec** — if you want to understand the data structures (`pctx`, `Extensions`, `SessionEvent`, `GetState`/`SetState`), or integrate a custom plugin or sub-pipeline engine: [framework-architecture.md](https://github.com/rossoctl/cortex/blob/main/docs/framework-architecture.md).

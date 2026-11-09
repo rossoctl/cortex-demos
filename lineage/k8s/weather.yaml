@@ -1,6 +1,6 @@
 # The weather pair from rossoctl/examples, deployed plain: no AgentRuntime, no
 # platform sidecar, no auth — exactly the shape the lineage attach kit adopts.
-# Two stock images, mirroring demos/weather-agent/k8s/*-advanced.yaml minus the
+# Two stock images, mirroring weather-agent/k8s/*-advanced.yaml minus the
 # enrollment labels and the auth ConfigMaps. One deliberate difference: the
 # stock agent annotates its LLM port (11434) out of the sidecar's redirect;
 # here it is left in, because the LLM hop is exactly what lineage should see.

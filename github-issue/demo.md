@@ -91,4 +91,4 @@ Common names used by both:
 - [All Demos](../README.md) — index of all Cortex demos
 - [Weather Agent Demo](../weather-agent/demo-ui.md) — simpler getting-started demo (no token exchange)
 - [Token-Exchange Routes](../token-exchange-routes/README.md) — route-based token exchange to multiple tools
-- [Cortex Overview](../../docs/architecture.md) — architecture and design
+- [Cortex Overview](https://github.com/rossoctl/cortex/blob/main/docs/architecture.md) — architecture and design

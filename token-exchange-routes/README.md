@@ -32,7 +32,7 @@ plugin:
 If no route matches, the plugin falls back to its `default_policy`
 (`passthrough` by default — the original token is forwarded
 unchanged; `exchange` would have it block any unrouted host). See
-[`docs/plugin-reference.md`](../../docs/plugin-reference.md)
+[`docs/plugin-reference.md`](https://github.com/rossoctl/cortex/blob/main/docs/plugin-reference.md)
 for the full plugin contract.
 
 The `Host` header value is what the HTTP client puts in the URL
@@ -202,7 +202,7 @@ rejected the call.
 
 ## See also
 
-- [`docs/plugin-reference.md`](../../docs/plugin-reference.md)
+- [`docs/plugin-reference.md`](https://github.com/rossoctl/cortex/blob/main/docs/plugin-reference.md)
   — full `token-exchange` plugin reference.
 - [`weather-agent/demo-ui-advanced.md`](../weather-agent/demo-ui-advanced.md)
   — end-to-end demo that exercises the single-target route pattern.

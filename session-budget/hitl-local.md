@@ -101,7 +101,7 @@ that's the binary the rest of this doc invokes.
 
 ### The config
 
-`demos/session-budget/local/config.yaml`:
+`session-budget/local/config.yaml`:
 
 ```yaml
 mode: proxy-sidecar
@@ -189,7 +189,7 @@ Launch it in **interactive mode** (no flags) — the walkthrough below
 depends on you typing `a`/`d` at the prompt:
 
 ```bash
-cd demos/session-budget/local
+cd session-budget/local
 go run ./approver.go
 ```
 
@@ -201,11 +201,11 @@ approver listening on 127.0.0.1:9099 (auto-approve=false, auto-deny=false)
 
 ### Terminal 2 — the proxy
 
-From the repo root:
+From the cortex checkout (beside this repo):
 
 ```bash
 ./cmd/cortex/cortex \
-  -config ./demos/session-budget/local/config.yaml
+  -config ../cortex-demos/session-budget/local/config.yaml
 ```
 
 Expected (relevant lines):

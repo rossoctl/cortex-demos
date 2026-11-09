@@ -37,11 +37,10 @@ HR_MCP_IMAGE     ?= hr-mcp:dev
 AGENT_IMAGE      ?= hr-cpex-agent:dev
 AUTH_CHANNEL_IMAGE ?= auth-channel:dev
 
-# Source paths for the images. authbridge-cpex builds from the
-# repo root (cmd/ + core/, two levels up from this demo
-# dir); hr-mcp and the agent are vendored alongside the manifests so
+# Source paths for the images. authbridge-cpex builds from a cortex
+# checkout beside this repo (cmd/ + core/); hr-mcp and the agent are vendored alongside the manifests so
 # the demo is self-contained.
-AUTHBRIDGE_ROOT := $(abspath $(CURDIR)/../..)
+CORTEX_DIR      ?= $(abspath $(CURDIR)/../../cortex)
 HR_MCP_SRC      ?= $(CURDIR)/hr-mcp-server
 AGENT_SRC       ?= $(CURDIR)/agent
 AUTH_CHANNEL_SRC ?= $(CURDIR)/auth-channel
@@ -102,8 +101,8 @@ preflight:  ## Check that prerequisites are in place
 	@echo "preflight OK"
 
 build-images: preflight  ## Build authbridge-cpex + hr-mcp + agent + auth-channel docker images
-	@echo "[build] authbridge-cpex from $(AUTHBRIDGE_ROOT)"
-	cd $(AUTHBRIDGE_ROOT) && docker build \
+	@echo "[build] authbridge-cpex from $(CORTEX_DIR)"
+	cd $(CORTEX_DIR) && docker build \
 		-f cmd/cortex-cpex/Dockerfile \
 		--build-arg GO_BUILD_TAGS="$$(GOWORK=off go -C scripts/profile-tags run . cpex)" \
 		-t $(AUTHBRIDGE_IMAGE) .

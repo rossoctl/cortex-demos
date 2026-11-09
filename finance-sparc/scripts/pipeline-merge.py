@@ -6,7 +6,7 @@ Generic over the plugin set: the patch file (argv[1]) declares
 them into the operator's config (read from stdin) and writes the result to
 stdout. Idempotent — entries matched by `name` are not duplicated.
 
-(Identical in shape to demos/ibac/scripts/ibac-merge.py; kept demo-local so
+(Identical in shape to ibac/scripts/ibac-merge.py; kept demo-local so
 the finance-sparc demo is self-contained.)
 """
 

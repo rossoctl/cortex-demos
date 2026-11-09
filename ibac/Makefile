@@ -120,8 +120,11 @@ $(STAMP_DIR)/evil-server.built: $(shell find evil-server -type f) go.mod | $(STA
 
 build-images: $(STAMP_DIR)/agent.built $(STAMP_DIR)/email-server.built $(STAMP_DIR)/evil-server.built  ## Build demo images (rebuilds only when sources change)
 
+# A cortex checkout beside this repo (git clone https://github.com/rossoctl/cortex.git).
+CORTEX_DIR ?= $(abspath ../../cortex)
+
 build-agentop:  ## Build agentop into /tmp (rebuilds when source is newer; used by show-result)
-	@AGENTOP_SRC_DIR=../../cmd/agentop; \
+	@AGENTOP_SRC_DIR=$(CORTEX_DIR)/cmd/agentop; \
 	if [ -x /tmp/agentop-ibac-demo ]; then \
 	  NEWER=$$(find $$AGENTOP_SRC_DIR -name '*.go' -newer /tmp/agentop-ibac-demo -print -quit 2>/dev/null); \
 	  if [ -z "$$NEWER" ]; then \

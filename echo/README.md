@@ -38,7 +38,7 @@ leaves it un-injected — what it logs is exactly what left the agent's sidecar.
 ## Run it
 
 ```bash
-cd demos/echo
+cd echo
 make demo-echo
 ```
 
@@ -149,4 +149,4 @@ kubectl -n team1 delete configmap authbridge-config-echo-agent
 ## Design
 
 See the design spec:
-[`docs/superpowers/specs/2026-06-02-credential-placeholder-swap-design.md`](../../docs/superpowers/specs/2026-06-02-credential-placeholder-swap-design.md).
+[`docs/superpowers/specs/2026-06-02-credential-placeholder-swap-design.md`](https://github.com/rossoctl/cortex/blob/main/docs/superpowers/specs/2026-06-02-credential-placeholder-swap-design.md).

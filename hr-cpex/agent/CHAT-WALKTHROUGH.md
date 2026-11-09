@@ -20,7 +20,7 @@ does; see "Delegation by default" in the demo README.
 In one terminal:
 
 ```bash
-# from demos/hr-cpex
+# from hr-cpex
 make deploy                          # builds images, loads to kind, applies manifests
 ```
 

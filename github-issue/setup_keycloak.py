@@ -531,13 +531,13 @@ Token flow:
 
 Next steps:
   1. Deploy operator:    See https://github.com/rossoctl/operator for webhook setup
-  2. Apply ConfigMaps:   kubectl apply -f demos/github-issue/k8s/configmaps.yaml
+  2. Apply ConfigMaps:   kubectl apply -f github-issue/k8s/configmaps.yaml
   3. Create PAT secret:  kubectl create secret generic github-tool-secrets -n {namespace} \\
                            --from-literal=INIT_AUTH_HEADER="Bearer <PRIVILEGED_PAT>" \\
                            --from-literal=UPSTREAM_HEADER_TO_USE_IF_IN_AUDIENCE="Bearer <PRIVILEGED_PAT>" \\
                            --from-literal=UPSTREAM_HEADER_TO_USE_IF_NOT_IN_AUDIENCE="Bearer <PUBLIC_PAT>"
-  4. Deploy tool:        kubectl apply -f demos/github-issue/k8s/github-tool-deployment.yaml
-  5. Deploy agent:       kubectl apply -f demos/github-issue/k8s/git-issue-agent-deployment.yaml
+  4. Deploy tool:        kubectl apply -f github-issue/k8s/github-tool-deployment.yaml
+  5. Deploy agent:       kubectl apply -f github-issue/k8s/git-issue-agent-deployment.yaml
 """
     )
 

@@ -37,7 +37,9 @@ AGENT_IMAGE := finance-agent:latest
 MCP_IMAGE   := finance-mcp:latest
 SPARC_IMAGE := sparc-service:latest
 # Shared SPARC-service installer (the demo deploys the service through it).
-SPARC_DEPLOY := ../../deploy/sparc-service/deploy
+# A cortex checkout beside this repo (git clone https://github.com/rossoctl/cortex.git).
+CORTEX_DIR ?= $(abspath ../../cortex)
+SPARC_DEPLOY := $(CORTEX_DIR)/deploy/sparc-service/deploy
 # Pinned (must match k8s/ollama.yaml). Override only if you stage a different tag.
 OLLAMA_IMAGE := ollama/ollama:0.30.2
 # In-cluster Ollama (the agent's reasoning LLM for the watsonx path).
@@ -116,13 +118,13 @@ ollama-up:  ## ollama: use the host Ollama (Metal/GPU) for reasoning + reflectio
 endif
 
 build-images:  ## Build the agent, MCP server, and SPARC service images
-	@echo "[*] building $(SPARC_IMAGE)";  $(CONTAINER_RUNTIME) build -t $(SPARC_IMAGE) ../../deploy/sparc-service
+	@echo "[*] building $(SPARC_IMAGE)";  $(CONTAINER_RUNTIME) build -t $(SPARC_IMAGE) $(CORTEX_DIR)/deploy/sparc-service
 	@echo "[*] building $(AGENT_IMAGE)";  $(CONTAINER_RUNTIME) build -f finance-agent/Dockerfile -t $(AGENT_IMAGE) .
 	@echo "[*] building $(MCP_IMAGE)";    $(CONTAINER_RUNTIME) build -f finance-mcp/Dockerfile -t $(MCP_IMAGE) .
 
 build-authbridge:  ## Build the authbridge image WITH the sparc plugin (operator's tag)
 	@echo "[*] building $(AUTHBRIDGE_IMAGE) (includes sparc plugin)"
-	cd ../.. && $(CONTAINER_RUNTIME) build -f cmd/cortex/Dockerfile -t $(AUTHBRIDGE_IMAGE) .
+	cd $(CORTEX_DIR) && $(CONTAINER_RUNTIME) build -f cmd/cortex/Dockerfile -t $(AUTHBRIDGE_IMAGE) .
 
 load-images: build-images build-authbridge  ## Load all images into kind
 	@for img in $(AGENT_IMAGE) $(MCP_IMAGE) $(SPARC_IMAGE) $(AUTHBRIDGE_IMAGE); do \
@@ -175,7 +177,7 @@ demo: preflight host-setup load-images ollama-up deploy patch-config setup-keycl
 	@echo "Demo complete. UI: http://rossoctl-ui.localtest.me:8080  |  forensic: make show-result"
 
 build-agentop:  ## Build agentop into /tmp (for show-result)
-	cd ../../cmd/agentop && go build -o /tmp/agentop-finance-sparc-demo .
+	cd $(CORTEX_DIR)/cmd/agentop && go build -o /tmp/agentop-finance-sparc-demo .
 
 show-result: build-agentop  ## Launch agentop against the agent's session API
 	bash scripts/launch-agentop.sh $(NS) $(AGENT)

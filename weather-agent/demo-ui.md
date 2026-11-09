@@ -838,8 +838,8 @@ kubectl delete namespace team1
 
 - **Advanced Demo**: See the [GitHub Issue Agent demo](../github-issue/demo.md) for
   outbound token exchange, scope-based access control, and Alice vs Bob scenarios
-- **AuthBridge Binary**: See the [AuthBridge README](../../cmd/README.md) for inbound
+- **AuthBridge Binary**: See the [AuthBridge README](https://github.com/rossoctl/cortex/blob/main/cmd/README.md) for inbound
   JWT validation and outbound token exchange internals
 - **Token-Exchange Routes**: See the [routes-configuration guide](../token-exchange-routes/README.md) for
   route-based token exchange to multiple tool services
-- **Cortex Overview**: See the [Cortex architecture](../../docs/architecture.md) for details
+- **Cortex Overview**: See the [Cortex architecture](https://github.com/rossoctl/cortex/blob/main/docs/architecture.md) for details

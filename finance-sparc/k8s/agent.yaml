@@ -1,6 +1,6 @@
 # finance-sparc demo agent — operator-injected, rossoctl-UI-discoverable.
 #
-# Required labels (same contract as demos/ibac/k8s/agent.yaml):
+# Required labels (same contract as ibac/k8s/agent.yaml):
 #   rossoctl.io/inject: enabled   — operator's webhook injects authbridge
 #   rossoctl.io/spire: disabled   — demo doesn't depend on SPIRE identity
 #   protocol.rossoctl.io/a2a: ""  — declares A2A for the chat flow

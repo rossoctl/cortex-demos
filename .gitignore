@@ -1,0 +1,6 @@
+# Python venv for the Keycloak setup scripts (uv venv && uv pip install -r requirements.txt).
+.venv/
+__pycache__/
+# Cortex CA and keys, if a demo run writes them inside the checkout.
+cortex-ca/
+.claude/worktrees/

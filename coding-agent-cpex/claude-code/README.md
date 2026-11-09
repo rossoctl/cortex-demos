@@ -19,7 +19,7 @@ that session state.
 
 ## Run it
 
-Run these commands from `demos/coding-agent-cpex`:
+Run these commands from `coding-agent-cpex`:
 
 ```sh
 ./run.sh up --claude-code               # adds the model API and registry/VCS hosts

@@ -8,9 +8,9 @@ tokens arriving at the tool pass AuthBridge inbound audience checks.
 
 Usage:
   cd AuthBridge && source venv/bin/activate && pip install -r requirements.txt
-  python demos/weather-agent/setup_keycloak_weather_advanced.py
+  python weather-agent/setup_keycloak_weather_advanced.py
 
-  python demos/weather-agent/setup_keycloak_weather_advanced.py --wait-tool-client
+  python weather-agent/setup_keycloak_weather_advanced.py --wait-tool-client
 
 Security: uses default Keycloak admin credentials for local demos only.
 """

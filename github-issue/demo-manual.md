@@ -229,7 +229,7 @@ Once the webhook is deployed, create the namespace and apply the ConfigMaps:
 
 ```bash
 kubectl create namespace team1
-kubectl apply -f demos/github-issue/k8s/configmaps.yaml -n team1
+kubectl apply -f github-issue/k8s/configmaps.yaml -n team1
 ```
 
 > **Note:** If you want to use a different namespace, set `AUTHBRIDGE_NAMESPACE=<your-namespace>` and update all subsequent commands accordingly.
@@ -263,13 +263,13 @@ pip install --upgrade pip
 pip install -r requirements.txt
 
 # Run the Keycloak setup for this demo
-python demos/github-issue/setup_keycloak.py
+python github-issue/setup_keycloak.py
 ```
 
 Or with a custom namespace/service account:
 
 ```bash
-python demos/github-issue/setup_keycloak.py --namespace myns --service-account mysa
+python github-issue/setup_keycloak.py --namespace myns --service-account mysa
 ```
 
 This creates:
@@ -311,7 +311,7 @@ inbound audience validation. Apply this **before** deploying the agent.
 # from the repo root
 
 # Apply demo ConfigMaps (authbridge-config and authproxy-routes)
-kubectl apply -f demos/github-issue/k8s/configmaps.yaml
+kubectl apply -f github-issue/k8s/configmaps.yaml
 ```
 
 > **Note:** If you're using a different namespace, edit
@@ -346,7 +346,7 @@ Deploy the GitHub MCP tool as a target service. This deployment does **not** get
 AuthBridge injection (it is the target, not the caller):
 
 ```bash
-kubectl apply -f demos/github-issue/k8s/github-tool-deployment.yaml
+kubectl apply -f github-issue/k8s/github-tool-deployment.yaml
 # Wait for the tool to be ready:
 kubectl wait --for=condition=available --timeout=120s deployment/github-tool -n team1
 ```
@@ -360,7 +360,7 @@ inject one combined AuthBridge sidecar (post-#411). In envoy-sidecar mode
 it also injects a `proxy-init` init container for iptables setup:
 
 ```bash
-kubectl apply -f demos/github-issue/k8s/git-issue-agent-deployment.yaml
+kubectl apply -f github-issue/k8s/git-issue-agent-deployment.yaml
 # Wait for the agent to be ready:
 kubectl wait --for=condition=available --timeout=180s deployment/git-issue-agent -n team1
 ```
@@ -1077,7 +1077,7 @@ kubectl get configmap authbridge-config -n team1 -o jsonpath='{.data.KEYCLOAK_RE
 # Should show: rossoctl
 
 # 3. Re-apply the demo ConfigMap and restart
-kubectl apply -f demos/github-issue/k8s/configmaps.yaml
+kubectl apply -f github-issue/k8s/configmaps.yaml
 kubectl rollout restart deployment/git-issue-agent -n team1
 ```
 
@@ -1157,8 +1157,8 @@ kubectl rollout restart deployment/git-issue-agent -n team1
 ### Delete Deployments
 
 ```bash
-kubectl delete -f demos/github-issue/k8s/git-issue-agent-deployment.yaml
-kubectl delete -f demos/github-issue/k8s/github-tool-deployment.yaml
+kubectl delete -f github-issue/k8s/git-issue-agent-deployment.yaml
+kubectl delete -f github-issue/k8s/github-tool-deployment.yaml
 kubectl delete secret github-tool-secrets -n team1
 kubectl delete pod test-client -n team1 --ignore-not-found
 ```
@@ -1166,7 +1166,7 @@ kubectl delete pod test-client -n team1 --ignore-not-found
 ### Delete ConfigMaps
 
 ```bash
-kubectl delete -f demos/github-issue/k8s/configmaps.yaml
+kubectl delete -f github-issue/k8s/configmaps.yaml
 ```
 
 ### Delete Namespace (removes everything)
@@ -1187,18 +1187,18 @@ kubectl delete mutatingwebhookconfiguration rossoctl-webhook-authbridge-mutating
 
 | File | Description |
 |------|-------------|
-| `demos/github-issue/demo-manual.md` | This guide |
-| `demos/github-issue/demo-ui.md` | UI-driven deployment guide |
-| `demos/github-issue/setup_keycloak.py` | Keycloak configuration script |
-| `demos/github-issue/k8s/configmaps.yaml` | Demo-specific authbridge-config override |
-| `demos/github-issue/k8s/git-issue-agent-deployment.yaml` | Agent deployment with AuthBridge labels |
-| `demos/github-issue/k8s/github-tool-deployment.yaml` | GitHub tool deployment (no injection) |
+| `github-issue/demo-manual.md` | This guide |
+| `github-issue/demo-ui.md` | UI-driven deployment guide |
+| `github-issue/setup_keycloak.py` | Keycloak configuration script |
+| `github-issue/k8s/configmaps.yaml` | Demo-specific authbridge-config override |
+| `github-issue/k8s/git-issue-agent-deployment.yaml` | Agent deployment with AuthBridge labels |
+| `github-issue/k8s/github-tool-deployment.yaml` | GitHub tool deployment (no injection) |
 
 ## Next Steps
 
 - **UI Deployment**: See [demo-ui.md](demo-ui.md) for deploying via the Rossoctl dashboard
-- **AuthBridge Binary**: See the [AuthBridge Binaries README](../../cmd/README.md) for inbound
+- **AuthBridge Binary**: See the [AuthBridge Binaries README](https://github.com/rossoctl/cortex/blob/main/cmd/README.md) for inbound
   JWT validation and outbound token exchange internals
 - **Token-Exchange Routes**: See the [routes-configuration guide](../token-exchange-routes/README.md) for
   route-based token exchange to multiple tool services
-- **Cortex Overview**: See the [Cortex architecture](../../docs/architecture.md) for details
+- **Cortex Overview**: See the [Cortex architecture](https://github.com/rossoctl/cortex/blob/main/docs/architecture.md) for details

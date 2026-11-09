@@ -2,7 +2,7 @@
 
 Deployable helpers for exercising the `session-budget` plugin. For plugin
 configuration and mode semantics, see
-[`../../docs/session-budget-plugin.md`](../../docs/session-budget-plugin.md).
+[`../../docs/session-budget-plugin.md`](https://github.com/rossoctl/cortex/blob/main/docs/session-budget-plugin.md).
 
 > **No cluster handy?** See [`hitl-local.md`](hitl-local.md) for a
 > laptop-only walkthrough of `on_exceed: pause` (Docker + Go + curl,
@@ -94,7 +94,7 @@ kubectl -n "$NS" exec "$REDIS_POD" -- "$REDIS_CLI" HSET \
 #    (Any callable agent works; adjust auth + payload to fit yours.)
 #    $TOKEN is a Keycloak-issued bearer for the agent's inbound audience —
 #    obtain via the same setup script you use for the rest of your demos
-#    (see e.g. demos/weather-agent). If your agent's inbound
+#    (see e.g. weather-agent). If your agent's inbound
 #    plugin chain has no jwt-validation, omit the Authorization header.
 kubectl -n "$NS" port-forward pod/"$AGENT_POD" 8000:8000 &
 curl -sS -X POST http://localhost:8000/ \

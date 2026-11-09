@@ -1,4 +1,4 @@
-"""Tests for record_demo.py's drift guard. Run from demos/hr-cpex:
+"""Tests for record_demo.py's drift guard. Run from hr-cpex:
 
 python3 -m unittest discover -s demo
 """
