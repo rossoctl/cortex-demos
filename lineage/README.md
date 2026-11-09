@@ -27,7 +27,7 @@ app's job; this page is only the walk-through.
 
   ```sh
   export SIDECAR_IMAGE=docker.io/library/authbridge-envoy:latest PROXY_INIT_IMAGE=docker.io/library/proxy-init:latest
-  export KIT=../../deploy/lineage-attach
+  export KIT=${CORTEX_DIR:-../../cortex}/deploy/lineage-attach
   ```
 - An LLM the agent can reach over **plaintext HTTP** (an HTTPS LLM is TLS
   passthrough: the sidecar records no hop for it). Default: Ollama on the host

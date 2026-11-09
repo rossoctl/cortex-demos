@@ -40,7 +40,7 @@ RBAC_CONFIG ?= rbac/config.yaml
 
 # Resolve the venv relative to this Makefile, regardless of where make is invoked.
 MAKEFILE_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
-VENV         := $(MAKEFILE_DIR)../../../.venv
+VENV         := $(MAKEFILE_DIR)../../.venv
 PYTHON       ?= $(VENV)/bin/python
 
 # ---------- Pre-flight ----------
@@ -68,7 +68,7 @@ preflight:  ## Verify prerequisites (uv, venv, aiac.env, llm_conf.yaml, Keycloak
 	}
 	@$(PYTHON) -c 'import dotenv, yaml, keycloak, langgraph, langchain_core, langchain_openai, pydantic' 2>/dev/null || { \
 	  echo "ERROR: Python dependencies missing."; \
-	  echo "       Run: uv pip install --python $(VENV)/bin/python -r ../../../requirements.txt"; \
+	  echo "       Run: uv pip install --python $(VENV)/bin/python -r ../../requirements.txt"; \
 	  exit 1; \
 	}
 	@KEYCLOAK_URL=$$(grep -E '^KEYCLOAK_URL=' aiac.env | cut -d= -f2-); \

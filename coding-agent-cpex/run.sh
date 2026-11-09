@@ -23,7 +23,7 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="$(cd "$DIR/../.." && pwd)"
+REPO="${CORTEX_DIR:-$(cd "$DIR/../.." && pwd)/cortex}"   # cortex checkout beside this repo
 # shellcheck source=env.sh
 source "$DIR/env.sh"
 

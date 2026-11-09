@@ -23,7 +23,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-AUTHBRIDGE_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
+AUTHBRIDGE_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"   # root of cortex-demos
 NAMESPACE="${NAMESPACE:-team1}"
 SKIP_DEPLOY="${SKIP_DEPLOY:-0}"
 AGENT_SA="${AGENT_SA:-weather-service-advanced}"

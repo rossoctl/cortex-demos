@@ -89,14 +89,15 @@ docker exec sb-demo-redis redis-cli PING  # expect PONG
 ### Build the proxy binary (once)
 
 `session-budget` is opt-in via build tag (it links go-redis into the
-binary). Build it in-tree from the `cmd/cortex` module:
+binary). Build it from the `cmd/cortex` module of a cortex checkout
+(beside this repo):
 
 ```bash
 cd cmd/cortex
 go build -tags include_plugin_sessionbudget -o cortex .
 ```
 
-This produces `cmd/cortex/cortex` —
+This produces `cmd/cortex/cortex` in the cortex checkout —
 that's the binary the rest of this doc invokes.
 
 ### The config

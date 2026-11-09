@@ -11,7 +11,7 @@ The [README quickstart][qs] `install.sh` binary isn't compiled
 with `include_plugin_sessionbudget`, so this doc builds
 `cortex` from source with the tag on.
 
-[qs]: ../../README.md#quick-start
+[qs]: https://github.com/rossoctl/cortex/blob/main/README.md#quick-start
 
 ## Prerequisites
 

@@ -116,6 +116,8 @@ transitive dependency set (bifrost/core, tiktoken-go, tree-sitter grammars,
 starlark), so the default `cortex`/`cortex-envoy` binaries stay lean
 and a deployment that doesn't want compaction never pays for it.
 
+Run this from a cortex checkout:
+
 ```bash
 podman build -f cmd/cortex/Dockerfile \
   --build-arg GO_BUILD_TAGS=include_plugin_contextguru -t authbridge-cg:latest .
