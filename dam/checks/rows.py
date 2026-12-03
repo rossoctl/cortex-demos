@@ -1,3 +1,7 @@
+"""Print one line for each event of a Cortex session, from GET /v1/sessions/<id> on stdin.
+
+usage: curl -s http://127.0.0.1:19094/v1/sessions/<id> | python3 -I rows.py
+"""
 import json, sys
 d = json.load(sys.stdin)
 for e in d["events"]:
