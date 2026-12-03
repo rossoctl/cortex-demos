@@ -1,0 +1,35 @@
+# Cortex in a DAM agent gateway: the config of docs/dam.md "In the gateway", with a
+# local judge. The DAM patch mounts this file at /opt/cortex-demo/config.yaml.
+mode: envoy-sidecar
+listener:
+  ext_proc_addr: 127.0.0.1:9090
+  session_api_addr: 127.0.0.1:9094
+  health_addr: 127.0.0.1:9091
+  ext_proc_outbound_only: true
+  ext_proc_record_all: true
+  ext_proc_body_mode: full_duplex
+  # The patch's Lua filter stands in for DAM's ext_authz and always sets it.
+  ext_proc_identity_header: x-dam-requester
+session:
+  id_headers: [x-cortex-session, x-platform-session]
+  archive:
+    dir: ${HOME}/.cortex/archive
+stats:
+  address: 127.0.0.1:9093
+pipeline:
+  outbound:
+    plugins:
+      - name: inference-parser
+      - name: mcp-parser
+      - name: ibac
+        config:
+          # A local judge: Ollama on the Mac, which lima reaches at 192.168.5.2.
+          judge_endpoint: http://192.168.5.2:11434
+          # A thinking model needs room: granite4.2:8b used all 1024 default tokens on thinking.
+          judge_model: qwen3:4b
+          timeout_ms: 30000
+          judge_tool_calls: true
+          refuse_tool_calls: true
+          trusted_requesters: [owner]
+          judge_failure: refuse
+          no_intent_policy: deny
