@@ -136,12 +136,12 @@ preset (see `dam connection templates`). We tested only `ibm-litellm`.
 
 ## 2. Put the gateway config on the node
 
-From the `cortex-demos/dam` folder:
+From the DAM checkout:
 
 ```sh
-limactl copy gateway/config.yaml platform-k3s:/tmp/cortex-config.yaml
+limactl copy ../cortex-demos/dam/gateway/config.yaml platform-k3s:/tmp/cortex-config.yaml
 limactl shell platform-k3s -- sudo sh -c 'mkdir -p /opt/cortex-demo/home && chmod 777 /opt/cortex-demo/home && install -m 644 /tmp/cortex-config.yaml /opt/cortex-demo/config.yaml'
-sed 's/NAMESPACE/platform-cortexdemo-agents/' gateway/judge-egress.yaml > /tmp/judge-egress.yaml
+sed 's/NAMESPACE/platform-cortexdemo-agents/' ../cortex-demos/dam/gateway/judge-egress.yaml > /tmp/judge-egress.yaml
 limactl copy /tmp/judge-egress.yaml platform-k3s:/tmp/judge-egress.yaml
 limactl shell platform-k3s -- sudo k3s kubectl apply -f /tmp/judge-egress.yaml
 ```
