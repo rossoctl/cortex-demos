@@ -1,0 +1,18 @@
+# Lets every agent gateway of one DAM install reach a judge on the Mac (lima's host
+# address). DAM's own egress policy refuses private addresses. Set the namespace to the
+# install's agent namespace.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: cortex-judge-egress
+  namespace: NAMESPACE
+spec:
+  podSelector:
+    matchLabels:
+      agent-platform.ai/role: gateway
+  policyTypes: [Egress]
+  egress:
+  - to:
+    - ipBlock: {cidr: 192.168.5.2/32}
+    ports:
+    - {port: 11434, protocol: TCP}

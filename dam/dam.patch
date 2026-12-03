@@ -1,0 +1,126 @@
+diff --git a/packages/controller/pkg/reconciler/envoy_bootstrap.go b/packages/controller/pkg/reconciler/envoy_bootstrap.go
+index c7f8cfeff..9be7aa523 100644
+--- a/packages/controller/pkg/reconciler/envoy_bootstrap.go
++++ b/packages/controller/pkg/reconciler/envoy_bootstrap.go
+@@ -541,6 +541,7 @@ func buildChainHTTPFilters(p bootstrapParams, c envoyHostChain) []any {
+ 	} else {
+ 		filters = append(filters, extAuthz)
+ 	}
++	filters = append(filters, cortexRequesterFilter(), cortexExtProcFilter())
+ 	for _, cred := range c.Credentials {
+ 		sdsFile, sdsDir := p.credentialFile(cred.VolumeName, cred.SDSFileKey)
+ 		rivals := c.RivalsOf(cred)
+@@ -1100,6 +1101,7 @@ func buildClusters(p bootstrapParams) []any {
+ 	}
+ 	clusters = append(clusters, agentKeyClusters(p)...)
+ 	clusters = append(clusters, extAuthzCluster(p))
++	clusters = append(clusters, cortexExtProcCluster())
+ 	if p.OTel.Collector {
+ 		clusters = append(clusters, buildOTelExportCluster(p))
+ 	}
+diff --git a/packages/controller/pkg/reconciler/gateway.go b/packages/controller/pkg/reconciler/gateway.go
+index 226bb9b86..7f5122b7b 100644
+--- a/packages/controller/pkg/reconciler/gateway.go
++++ b/packages/controller/pkg/reconciler/gateway.go
+@@ -49,6 +49,8 @@ func BuildGatewayStatefulSet(agentName, owner string, hibernated bool, machineGa
+ 	if machineGatewayIP != "" {
+ 		containers = append(containers, machineDNSContainer(cfg, machineGatewayIP))
+ 	}
++	containers = append(containers, cortexSidecar(agentName))
++	volumes = append(volumes, cortexVolume())
+ 
+ 	falseVal := false
+ 	gracePeriod := gatewayTerminationGracePeriod
+diff --git a/packages/controller/pkg/reconciler/spike_cortex.go b/packages/controller/pkg/reconciler/spike_cortex.go
+new file mode 100644
+index 000000000..ee353b9dd
+--- /dev/null
++++ b/packages/controller/pkg/reconciler/spike_cortex.go
+@@ -0,0 +1,87 @@
++package reconciler
++
++// Cortex demo, local installs only: Cortex runs as an ext_proc sidecar in each agent's
++// gateway pod. It sees every TLS-terminated request after ext_authz and before the
++// credential injectors, so it never sees a real credential. Bodies stream in
++// full-duplex mode.
++//
++// shortcut: always on, per-agent gateways only, a pinned image and a hostPath config;
++// make it a chart value if the integration goes further.
++
++import (
++	corev1 "k8s.io/api/core/v1"
++)
++
++const (
++	cortexExtProcClusterName = "cortex_extproc"
++	cortexSpikeHostDir       = "/opt/cortex-demo"
++	// Only cortex-envoy, as uid 65532: Cortex 8e7e00c1d2500f2d423e315f0764a3c7697cdc28.
++	cortexSpikeImage = "ghcr.io/rossoctl/cortex/cortex-extproc:main-8e7e00c@sha256:bf4f57e0d89eac81e576c578be367fba1a48060fdcfa52db70de84df693a00b7"
++)
++
++// cortexRequesterFilter stands in for a requester header from DAM's ext_authz, which
++// DAM does not send: it overwrites x-dam-requester with a fixed "member", so a copy
++// that the VM sent never reaches Cortex.
++func cortexRequesterFilter() ev {
++	return ev{
++		"name": "cortex.requester",
++		"typed_config": ev{
++			"@type":               "type.googleapis.com/envoy.extensions.filters.http.lua.v3.Lua",
++			"default_source_code": ev{"inline_string": `function envoy_on_request(h) h:headers():replace("x-dam-requester", "member") end`},
++		},
++	}
++}
++
++func cortexExtProcFilter() ev {
++	return ev{
++		"name": "envoy.filters.http.ext_proc",
++		"typed_config": ev{
++			"@type":                       "type.googleapis.com/envoy.extensions.filters.http.ext_proc.v3.ExternalProcessor",
++			"grpc_service":                ev{"envoy_grpc": ev{"cluster_name": cortexExtProcClusterName}},
++			"failure_mode_allow":          false,
++			"allow_mode_override":         false,
++			"allow_content_length_header": true,
++			"processing_mode": ev{
++				"request_header_mode":   "SEND",
++				"response_header_mode":  "SEND",
++				"request_body_mode":     "FULL_DUPLEX_STREAMED",
++				"response_body_mode":    "FULL_DUPLEX_STREAMED",
++				"request_trailer_mode":  "SEND",
++				"response_trailer_mode": "SEND",
++			},
++		},
++	}
++}
++
++func cortexExtProcCluster() ev {
++	return ev{
++		"name":            cortexExtProcClusterName,
++		"connect_timeout": "1s",
++		"type":            "STATIC",
++		"typed_extension_protocol_options": ev{
++			"envoy.extensions.upstreams.http.v3.HttpProtocolOptions": ev{
++				"@type":                "type.googleapis.com/envoy.extensions.upstreams.http.v3.HttpProtocolOptions",
++				"explicit_http_config": ev{"http2_protocol_options": ev{}},
++			},
++		},
++		"load_assignment": socketLoadAssignment(cortexExtProcClusterName, "127.0.0.1", 9090),
++	}
++}
++
++// cortexSidecar runs the cortex-extproc image with the node's demo config, and a HOME
++// of its own per agent on the node for the session archive.
++func cortexSidecar(agentName string) corev1.Container {
++	return corev1.Container{
++		Name:            "cortex",
++		Image:           cortexSpikeImage,
++		ImagePullPolicy: corev1.PullIfNotPresent,
++		Args:            []string{"--config", cortexSpikeHostDir + "/config.yaml"},
++		Env:             []corev1.EnvVar{{Name: "HOME", Value: cortexSpikeHostDir + "/home/" + agentName}, {Name: "CORTEX_AGENT", Value: agentName}},
++		VolumeMounts:    []corev1.VolumeMount{{Name: "cortex-demo", MountPath: cortexSpikeHostDir}},
++	}
++}
++
++func cortexVolume() corev1.Volume {
++	dir := corev1.HostPathDirectory
++	return corev1.Volume{Name: "cortex-demo", VolumeSource: corev1.VolumeSource{HostPath: &corev1.HostPathVolumeSource{Path: cortexSpikeHostDir, Type: &dir}}}
++}
