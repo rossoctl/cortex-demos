@@ -36,10 +36,11 @@ AUTHBRIDGE_IMAGE  ?= ghcr.io/rossoctl/cortex/authbridge:v0.6.0-alpha.4
 AGENT_IMAGE := finance-agent:latest
 MCP_IMAGE   := finance-mcp:latest
 SPARC_IMAGE := sparc-service:latest
-# Shared SPARC-service installer (the demo deploys the service through it).
 # A cortex checkout beside this repo (git clone https://github.com/rossoctl/cortex.git).
 CORTEX_DIR ?= $(abspath ../../cortex)
-SPARC_DEPLOY := $(CORTEX_DIR)/deploy/sparc-service/deploy
+# Shared SPARC-service installer (the demo deploys the service through it).
+SPARC_DIR    := $(abspath sparc-service)
+SPARC_DEPLOY := $(SPARC_DIR)/deploy
 # Pinned (must match k8s/ollama.yaml). Override only if you stage a different tag.
 OLLAMA_IMAGE := ollama/ollama:0.30.2
 # In-cluster Ollama (the agent's reasoning LLM for the watsonx path).
@@ -118,7 +119,7 @@ ollama-up:  ## ollama: use the host Ollama (Metal/GPU) for reasoning + reflectio
 endif
 
 build-images:  ## Build the agent, MCP server, and SPARC service images
-	@echo "[*] building $(SPARC_IMAGE)";  $(CONTAINER_RUNTIME) build -t $(SPARC_IMAGE) $(CORTEX_DIR)/deploy/sparc-service
+	@echo "[*] building $(SPARC_IMAGE)";  $(CONTAINER_RUNTIME) build -t $(SPARC_IMAGE) $(SPARC_DIR)
 	@echo "[*] building $(AGENT_IMAGE)";  $(CONTAINER_RUNTIME) build -f finance-agent/Dockerfile -t $(AGENT_IMAGE) .
 	@echo "[*] building $(MCP_IMAGE)";    $(CONTAINER_RUNTIME) build -f finance-mcp/Dockerfile -t $(MCP_IMAGE) .
 
