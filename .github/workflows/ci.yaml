@@ -74,3 +74,35 @@ jobs:
 
       - name: Run tests
         run: pytest -v token-exchange-routes/tests
+
+  # The lineage attach kit's site hook, against the MCP SDK's real client
+  # transport. Keep mcp on the 1.x line: the bridge exists for 1.x and the
+  # module skips on 2.x, so a bump to mcp 2 would silently turn these tests
+  # into skips.
+  python-lineage-hook:
+    name: Python (lineage attach kit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install 'pytest==8.*' mcp==1.28.1 httpx==0.28.1 anyio==4.15.1 opentelemetry-api==1.42.1
+
+      - name: Run tests
+        run: pytest -v lineage/attach-kit/test/test_lineage_propagate_hook.py
+
+  # Error-level shellcheck on the lineage attach kit, as cortex CI ran it.
+  shellcheck-lineage-kit:
+    name: shellcheck (lineage attach kit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Run shellcheck
+        run: find lineage/attach-kit -name '*.sh' -type f -print0 | xargs -0 shellcheck --severity=error
