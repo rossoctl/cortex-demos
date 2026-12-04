@@ -145,6 +145,11 @@ walkthrough) require:
 - Keycloak deployed in the `keycloak` namespace (not used by the Lineage demo)
 - SPIRE deployed (for demos using SPIFFE identity; not used by the Lineage demo)
 
+To check the platform before you deploy a demo, run
+[`scripts/verify-spire-keycloak.sh`](scripts/verify-spire-keycloak.sh) (needs
+`kubectl` and `jq`). It checks SPIRE, the OIDC discovery provider, Keycloak and the
+SPIFFE IdP setup job.
+
 UI-based demos additionally require:
 - The Rossoctl UI running at `http://rossoctl-ui.localtest.me:8080`
 
