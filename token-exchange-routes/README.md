@@ -173,6 +173,25 @@ caller holds, so it is never sent.
 - Exact-match host strings (no glob characters) are valid and the
   cheapest at runtime.
 
+## Sync the routes into Keycloak
+
+Each route names a `target_audience` and `token_scopes`. Keycloak must have a
+client for each audience, the audience scopes, and the scopes assigned to the
+agent's client. Otherwise the exchange fails. `keycloak_sync.py` compares
+`routes.yaml` with Keycloak and proposes the missing items. Keycloak stays the
+source of truth: the script asks before each change, unless you pass `--yes`.
+
+```bash
+# from the repo root, in the Python environment from README.md
+python token-exchange-routes/keycloak_sync.py \
+  --config token-exchange-routes/routes.yaml \
+  --agent-client "spiffe://..." --dry-run
+```
+
+Remove `--dry-run` to apply the changes. The other options are
+`--keycloak-url`, `--realm` (default `rossoctl`), `--admin-user` and
+`--admin-password`. The tests are in `tests/`: run `pytest token-exchange-routes/tests`.
+
 ## Troubleshooting
 
 **Symptom:** `503` from the outbound side / `default_policy=exchange`

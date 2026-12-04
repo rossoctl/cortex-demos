@@ -120,17 +120,7 @@ The two main demo setup scripts (`echo/` and `finance-sparc/` have their own):
 
 ## Building Everything Locally
 
-`scripts/dev/local-build-and-test.sh` orchestrates every image
-the platform needs (`spiffe-idp-setup` from rossoctl, plus
-`authbridge`, `authbridge-envoy`, `authbridge-lite`, `proxy-init`
-from the cortex repo) and loads them into a Kind cluster. Run it from
-the cortex repo root:
-
-```bash
-ROSSOCTL_DIR=../rossoctl ./scripts/dev/local-build-and-test.sh
-```
-
-To build a single image directly. The Go images build from the cortex repo root, and
+Build the images from a cortex checkout. The Go images build from the cortex repo root, and
 proxy-init builds from `deploy/proxy-init/`:
 
 ```bash
