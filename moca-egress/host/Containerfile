@@ -1,0 +1,6 @@
+FROM quay.io/centos/centos:stream9
+# systemd as PID 1, so moca's moca-egress.service runs as the unit file says:
+# Type=notify, DynamicUser, the sandboxing directives, sd_notify. (The stream9 base
+# ships systemd; running /sbin/init in a --privileged container is the standard setup.)
+RUN dnf -y --allowerasing install systemd golang git curl && dnf clean all
+CMD ["/sbin/init"]
