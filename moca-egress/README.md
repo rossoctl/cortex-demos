@@ -30,7 +30,7 @@ Every step below ran as written, with the versions in [Versions](#versions).
 | podman | 5.5.2, `podman machine` (applehv) running |
 | Container | `quay.io/centos/centos:stream9`, image `e840c3ffbe2b` (built by `host/run.sh`) |
 | Go | whatever the container's `golang` package ships (1.26.x); and locally for leg 1 |
-| Cortex | `f64f3a6b6b13a20d751632aceb2c67ade02fa9ab` (main, 2026-12-05) |
+| Cortex | `f54445d824f6375ae37b969af1ecd3d8d5324f2d` (tag `v0.11.0-rc.2`, 2026-12-06) |
 | moca | `6599e67da2d0e9441b256eec00b8298a473b647a` — the commit Cortex's `scripts/moca-conformance/MOCA_COMMIT` pins |
 
 ## Before you start
