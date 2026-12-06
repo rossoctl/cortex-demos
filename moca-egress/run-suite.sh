@@ -13,7 +13,7 @@
 set -eu
 
 here="$(cd "$(dirname "$0")" && pwd)"
-CORTEX_DIR="${CORTEX_DIR:-$(cd "$here/../../.." && pwd)/../cortex}"
+CORTEX_DIR="${CORTEX_DIR:-$(cd "$here/../.." && pwd)/cortex}"
 [ -d "$CORTEX_DIR/scripts/moca-conformance" ] || {
     echo "run-suite.sh: no cortex checkout at $CORTEX_DIR; set CORTEX_DIR" >&2
     exit 2

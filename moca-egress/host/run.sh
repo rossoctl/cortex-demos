@@ -9,7 +9,9 @@
 set -eu
 
 here="$(cd "$(dirname "$0")" && pwd)"
-CORTEX_DIR="${CORTEX_DIR:-$(cd "$here/../../.." && pwd)/../cortex}"
+# $here is moca-egress/host, one level deeper than run-suite.sh's; the extra .. reaches
+# the same base: the folder that holds cortex-demos and cortex side by side.
+CORTEX_DIR="${CORTEX_DIR:-$(cd "$here/../../.." && pwd)/cortex}"
 [ -d "$CORTEX_DIR/scripts/moca-conformance" ] || {
     echo "run.sh: no cortex checkout at $CORTEX_DIR; set CORTEX_DIR" >&2
     exit 2
