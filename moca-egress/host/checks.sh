@@ -2,6 +2,16 @@
 # checks.sh -- run INSIDE the container, as root: prove the drop-in works, with eyes-on checks.
 # Each check fails the script when its expectation is not met; silence is never success.
 set -eu
+
+# killpat PATTERN: kill every process whose cmdline matches (the container ships no
+# procps, so no pkill/pgrep).
+killpat() {
+    for c in /proc/[0-9]*/cmdline; do
+        p=${c#/proc/}; p=${p%/cmdline}
+        if [ "$p" = "$$" ]; then continue; fi
+        tr '\0' ' ' <"$c" 2>/dev/null | grep -q "$1" && kill "$p" 2>/dev/null || true
+    done
+}
 SOCK=/run/moca-egress/control.sock
 
 echo "==> the service runs the Cortex build"
@@ -19,7 +29,7 @@ echo "==> register a guest listener with moca's own control client"
 rm -rf /src/moca-writable && cp -r /src/moca /src/moca-writable
 mkdir -p /src/moca-writable/remote-worker/demo-guest && cp /demo/guest/main.go /src/moca-writable/remote-worker/demo-guest/
 GOWORK=off go -C /src/moca-writable/remote-worker build -o /usr/local/bin/demo-guest ./demo-guest
-pkill -f demo-guest 2>/dev/null || true # a guest from an earlier run holds port 3128
+killpat demo-guest # a guest from an earlier run holds port 3128
 /usr/local/bin/demo-guest "$SOCK" &
 sleep 1
 

@@ -14,11 +14,13 @@ Every step below ran as written, with the versions in [Versions](#versions).
 | File | What it is |
 |---|---|
 | `run-suite.sh` | Leg 1: builds `cortex-hostegress` and moca's own conformance runner, runs moca's 30-case suite |
-| `host/run.sh` | Leg 2, on the Mac: builds the drop-in container and runs both demo scripts in it |
+| `host/run.sh` | Leg 2, on the Mac: builds the drop-in container and runs the demo scripts in it |
 | `host/Containerfile` | A systemd container (CentOS Stream 9), so moca's unit runs as written |
 | `host/install.sh` | Leg 2, in the container: builds Cortex as `/usr/local/bin/moca-egress` and installs moca's unit around it, mirroring moca's `install-host.sh` |
 | `host/guest/main.go` | A stand-in sandbox guest: registers its listener with moca's own control client |
-| `host/checks.sh` | Leg 2, in the container: the eyes-on checks |
+| `host/checks.sh` | Leg 2, in the container: the eyes-on checks (allowlist, refusals, audit) |
+| `host/checks-egress.sh` | Leg 2 continued: turns on credential injection through moca's `--egress` drop-in and proves it |
+| `host/creds/main.go` | The credential fixtures: a fake control plane on moca's lookup wire, and a TLS upstream that echoes what it received |
 
 ## Versions
 
@@ -91,7 +93,35 @@ Then `checks.sh` proves, with moca's own client and nothing reimplemented:
 - audit JSON lands in the journal in moca's shape, e.g.
   `{"via":"moca-egress","vm_id":"vm-demo","sid":"sid-demo","host":"api.github.com",...,"decision":"tunnel"}`.
 
-Expected last line: `checks: all green`. If a step fails, `run.sh` prints the last journal
+Expected last line: `checks: all green`.
+
+### Credential injection
+
+`run.sh` then continues with `checks-egress.sh`, which turns on credential injection the way
+moca's `install-host.sh --egress` does — the same `LoadCredential=` lines and the same
+`MOCA_EGRESS_CREDENTIALS_URL` in a `moca-egress.service.d/sbx-credentials.conf` drop-in. The
+credential endpoint is a stand-in for moca's control plane (`host/creds/main.go`), speaking the
+same lookup wire (`POST /v1/egress/credential`, bearer, `{"sandbox","host"}`); the real bundle
+comes from a control plane this demo has none of.
+
+What you see:
+
+```
+==> a guest request gets the owner's credential injected
+  | upstream saw Authorization: "Bearer demo-secret-token" X-Injected: "yes"
+ok - placeholder replaced with the owner's credential, X-Injected set
+==> and the allowlist still refuses what is not on it
+ok - example.com -> 403 with credentials on
+```
+
+The guest sent moca's inert placeholder (`Authorization: Bearer moca-placeholder`); the proxy
+looked up the sandbox owner's credential, minted a TLS leaf with the interception CA the guest
+trusts, and the upstream received the real secret. The journal carries the same request as
+moca's audit event, owner and credential named:
+
+```
+{"via":"moca-egress","vm_id":"vm-demo","sid":"sid-demo","sub":"demo-owner","host":"up.test","dial_addr":"127.0.0.1:18443","method":"GET","path":"/echo","status":200,"credential":"demo","decision":"credential_injected"}
+``` If a step fails, `run.sh` prints the last journal
 lines and keeps the container (`podman exec -it moca-egress-demo bash`) for inspection.
 
 ### On a real Linux host, without podman
@@ -131,9 +161,12 @@ files; a real swap would put the same two lines in moca's unit when it switches 
   KVM host, moca's unmodified `deploy/sbx/install-host.sh` installs and wires this same unit —
   with the Cortex binary already at `/usr/local/bin/moca-egress`, it needs nothing else beyond
   the two drop-in lines above.
-- **Credential injection.** `install-host.sh --egress` (the credential drop-in, the
-  interception CA, `LoadCredential=`) is not driven here; the suite's 15 credential cases in
-  leg 1 cover the behavior, and the `--egress` path needs a bundle from moca's control plane.
+- **The real `--egress` bundle.** Credential injection IS shown live (see "credential
+  injection" above), but its control plane is a stand-in speaking moca's lookup wire, not
+  moca's control plane, and the token/CA files are named by env instead of arriving through
+  `LoadCredential=` (podman's user namespace keeps systemd's credential copies unreadable by
+  the unit's dynamic user; on a real host the `LoadCredential=` lines alone are what `--egress`
+  writes). The suite's 15 credential cases in leg 1 cover the behavior against the same wire.
 - **Phase-2 grants.** `MOCA_TENANCY=multi` and grant-bound lookups are built in neither proxy;
   moca is building them first (ADR-0050), and Cortex mirrors them in
   [rossoctl/cortex#2090](https://github.com/rossoctl/cortex/issues/2090) once moca's contract

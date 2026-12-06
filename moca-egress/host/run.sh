@@ -48,3 +48,4 @@ fail() {
 
 podman exec moca-egress-demo bash /demo/install.sh || fail
 podman exec moca-egress-demo bash /demo/checks.sh || fail
+podman exec moca-egress-demo bash /demo/checks-egress.sh || fail
