@@ -91,7 +91,27 @@ Then `checks.sh` proves, with moca's own client and nothing reimplemented:
 - audit JSON lands in the journal in moca's shape, e.g.
   `{"via":"moca-egress","vm_id":"vm-demo","sid":"sid-demo","host":"api.github.com",...,"decision":"tunnel"}`.
 
-Expected last line: `checks: all green`.
+Expected last line: `checks: all green`. If a step fails, `run.sh` prints the last journal
+lines and keeps the container (`podman exec -it moca-egress-demo bash`) for inspection.
+
+### On a real Linux host, without podman
+
+Only `host/run.sh` is podman-specific; everything it runs inside the container works on a
+host directly, with root and systemd. The two in-container scripts expect the same paths the
+container mounts:
+
+```sh
+sudo mkdir -p /src
+sudo cp -r <cortex checkout> /src/cortex
+sudo cp -r <moca checkout at the pinned commit> /src/moca
+sudo cp -r <this demo's host dir> /demo
+sudo bash /demo/install.sh   # needs /src/cortex, /src/moca
+sudo bash /demo/checks.sh    # needs /demo, /src/moca
+```
+
+On such a host you can go further than this demo: moca's unmodified
+`deploy/sbx/install-host.sh` installs and wires this same unit for real, with the Cortex
+binary already at `/usr/local/bin/moca-egress`.
 
 ### The one thing the drop-in adds
 

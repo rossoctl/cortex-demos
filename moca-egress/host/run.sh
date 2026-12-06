@@ -35,7 +35,16 @@ podman rm -f moca-egress-demo >/dev/null 2>&1 || true
 podman run -d --name moca-egress-demo --privileged \
     -v "$CORTEX_DIR:/src/cortex:ro" -v "$MOCA_DIR:/src/moca:ro" -v "$here:/demo:ro" \
     localhost/moca-egress-demo >/dev/null
-trap 'podman rm -f moca-egress-demo >/dev/null 2>&1 || true' EXIT
+cleanup() { podman rm -f moca-egress-demo >/dev/null 2>&1 || true; }
+trap cleanup EXIT
+fail() {
+    # The journal is the evidence install.sh's die messages point at, so show it and
+    # KEEP the container for inspection instead of letting the trap destroy it.
+    trap - EXIT
+    podman exec moca-egress-demo journalctl -u moca-egress.service --no-pager 2>/dev/null | tail -15
+    echo "run.sh: failed; the container is kept for inspection: podman exec -it moca-egress-demo bash" >&2
+    exit 1
+}
 
-podman exec moca-egress-demo sh /demo/install.sh
-podman exec moca-egress-demo sh /demo/checks.sh
+podman exec moca-egress-demo bash /demo/install.sh || fail
+podman exec moca-egress-demo bash /demo/checks.sh || fail

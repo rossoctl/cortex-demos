@@ -1,4 +1,6 @@
-#!/bin/sh
+#!/bin/bash
+# (bash, not sh: the socket wait reads $SECONDS, which dash leaves unset and the
+# loop would die on its first iteration on a Debian/Ubuntu host.)
 # install.sh -- run INSIDE the container, as root: build Cortex as /usr/local/bin/moca-egress
 # and install moca's own moca-egress.service around it.
 #
